@@ -7,7 +7,7 @@ load_dotenv()
 
 class Person(BaseModel):
     name: str
-    age: str
+    age: int
     
     
 api_key = os.getenv("GROQ_API_KEY")
@@ -22,4 +22,4 @@ model = init_chat_model(
 structured_model = model.with_structured_output(Person)
 
 result = structured_model.invoke("John is 30 years old")
-print(result)
+print(result.model_dump())
